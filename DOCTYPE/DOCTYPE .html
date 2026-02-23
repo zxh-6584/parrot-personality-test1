@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鹦鹉性格测试 | 发现你的内在鹦鹉</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4285f4;
+            --secondary-color: #34a853;
+            --accent-color: #fbbc05;
+            --danger-color: #ea4335;
+            --light-gray: #f8f9fa;
+            --medium-gray: #dadce0;
+            --dark-gray: #5f6368;
+            --text-color: #202124;
+            --border-radius: 8px;
+            --box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Google Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            background-color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 导航栏样式 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* 页面内容样式 */
+        .page {
+            min-height: calc(100vh - 100px);
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* 首页样式 */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 0;
+        }
+        
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: var(--text-color);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 14px 30px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #3367d6;
+            box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #f1f3f4;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .features {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+            border-radius: 16px;
+            margin-top: 40px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: var(--text-color);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+        
+        /* 测试页面样式 */
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .test-title {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .test-subtitle {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+        }
+        
+        .question-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+        }
+        
+        .question-number {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            border: 2px solid var(--medium-gray);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .option:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(66, 133, 244, 0.05);
+        }
+        
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(66, 133, 244, 0.1);
+        }
+        
+        .option-radio {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--dark-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .option.selected .option-radio {
+            border-color: var(--primary-color);
+        }
+        
+        .option.selected .option-radio::after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+        
+        .option-text {
+            font-size: 1.1rem;
+        }
+        
+        .test-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+        }
+        
+        .progress-container {
+            flex: 1;
+            margin-right: 20px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+        
+        /* 结果页面样式 */
+        .result-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .result-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .result-subtitle {
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .result-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        
+        .result-hero {
+            display: flex;
+            padding: 40px;
+            align-items: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .result-image {
+            flex: 0 0 200px;
+            margin-right: 40px;
+            text-align: center;
+        }
+        
+        .result-image i {
+            font-size: 8rem;
+            color: var(--primary-color);
+        }
+        
+        .result-content {
+            flex: 1;
+        }
+        
+        .parrot-type {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .parrot-name {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .parrot-description {
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            line-height: 1.7;
+        }
+        
+        .traits-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .trait-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .trait-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .trait-value {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .analysis-section {
+            padding: 40px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .analysis-text {
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: var(--light-gray);
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .footer-links a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 0;
+            }
+            
+            .hero-content {
+                margin-bottom: 40px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .result-hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .result-image {
+                margin-right: 0;
+                margin-bottom: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 20px 0;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+            }
+            
+            .nav-links li {
+                margin: 0 10px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .question-container {
+                padding: 25px;
+            }
+            
+            .test-navigation {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .progress-container {
+                margin-right: 0;
+                width: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="container">
+        <nav class="navbar">
+            <a href="#" class="logo" onclick="showPage('home'); return false;">
+                <i class="fas fa-dove"></i>
+                ParrotPersonality
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home'); return false;">首页</a></li>
+                <li><a href="#" onclick="showPage('test'); return false;">开始测试</a></li>
+                <li><a href="#" onclick="showPage('result'); return false;">查看结果</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- 首页 -->
+    <div id="home-page" class="page active">
+        <div class="container">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">发现你的内在鹦鹉</h1>
+                    <p class="hero-subtitle">通过科学设计的性格测试，了解你的性格与哪种鹦鹉最相似。只需10分钟，探索你隐藏的鸟类特质。</p>
+                    <a href="#" class="btn" onclick="showPage('test'); return false;">
+                        开始测试 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="hero-image">
+                    <!-- 使用字体图标作为鹦鹉图像 -->
+                    <i class="fas fa-dove" style="font-size: 20rem; color: #34a853; opacity: 0.8;"></i>
+                </div>
+            </section>
+            
+            <section class="features">
+                <h2 class="section-title">为什么进行鹦鹉性格测试？</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="feature-title">深入了解自我</h3>
+                        <p>通过分析你的行为模式与偏好，揭示你与不同鹦鹉品种的相似之处，提供独特的自我认知视角。</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-feather-alt"></i>
+                        </div>
+                        <h3 class="feature-title">有趣而科学</h3>
+                        <p>基于性格心理学与鸟类行为学的研究，将复杂的性格特质转化为生动易懂的鹦鹉比喻。</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3 class="feature-title">详细分析报告</h3>
+                        <p>测试完成后，您将获得一份包含性格特点、优势劣势及发展建议的个性化详细报告。</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 测试页面 -->
+    <div id="test-page" class="page">
+        <div class="container">
+            <div class="test-container">
+                <div class="test-header">
+                    <h1 class="test-title">鹦鹉性格测试</h1>
+                    <p class="test-subtitle">回答以下10个问题，每个问题选择最符合你的选项</p>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question-number">问题 <span id="current-question">1</span>/10</div>
+                    <h2 class="question-text" id="question-text">在社交场合中，你通常表现得怎么样？</h2>
+                    
+                    <div class="options-container" id="options-container">
+                        <!-- 选项将由JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="test-navigation">
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="progress-text" id="progress-text">10% 完成</div>
+                    </div>
+                    
+                    <div>
+                        <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">
+                            <i class="fas fa-arrow-left"></i> 上一题
+                        </button>
+                        <button class="btn" id="next-btn" onclick="nextQuestion()">
+                            下一题 <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果页面 -->
+    <div id="result-page" class="page">
+        <div class="container">
+            <div class="result-container">
+                <div class="result-header">
+                    <h1 class="result-title">你的鹦鹉性格类型是</h1>
+                    <p class="result-subtitle">基于你的回答，我们分析了你的性格特征，并将其与鹦鹉品种进行匹配</p>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-hero">
+                        <div class="result-image">
+                            <i class="fas fa-dove" id="parrot-icon"></i>
+                        </div>
+                        <div class="result-content">
+                            <h2 class="parrot-type" id="parrot-type">社交型鹦鹉</h2>
+                            <h3 class="parrot-name" id="parrot-name">凤头鹦鹉</h3>
+                            <p class="parrot-description" id="parrot-description">
+                                凤头鹦鹉以其高度的社交能力和情感智慧而闻名。它们聪明、善于交际，且对家庭成员表现出强烈的忠诚度。作为社交型鹦鹉，你喜欢与人互动，在群体中感到舒适，并且善于理解他人情绪。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="traits-container" id="traits-container">
+                        <!-- 性格特质将由JavaScript动态生成 -->
+                    </div>
+                    
+                    <div class="analysis-section">
+                        <h3 class="section-subtitle">详细性格分析</h3>
+                        <div class="analysis-text" id="detailed-analysis">
+                            <!-- 详细分析将由JavaScript动态生成 -->
+                        </div>
+                        
+                        <h3 class="section-subtitle">优势与建议</h3>
+                        <div class="analysis-text" id="strengths-advice">
+                            <!-- 优势与建议将由JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="showPage('test'); restartTest();">
+                        <i class="fas fa-redo"></i> 重新测试
+                    </button>
+                    <button class="btn" onclick="shareResult()">
+                        <i class="fas fa-share-alt"></i> 分享结果
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" onclick="showPage('home'); return false;">首页</a>
+                    <a href="#" onclick="showPage('test'); return false;">测试</a>
+                    <a href="#" onclick="showPage('result'); return false;">结果</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2026 鹦鹉性格测试 | 设计参考谷歌官网风格
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 页面切换功能
+        function showPage(pageId) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // 显示目标页面
+            document.getElementById(pageId + '-page').classList.add('active');
+            
+            // 如果跳转到结果页面，生成结果
+            if (pageId === 'result') {
+                generateResult();
+            }
+        }
+        
+        // 测试相关数据
+        const questions = [
+            {
+                text: "在社交场合中，你通常表现得怎么样？",
+                options: [
+                    "非常外向，喜欢成为关注的焦点",
+                    "比较外向，但也会倾听他人",
+                    "比较内向，喜欢观察多于参与",
+                    "非常内向，尽量避开人群"
+                ]
+            },
+            {
+                text: "面对新环境或变化时，你的第一反应是？",
+                options: [
+                    "兴奋和好奇，迫不及待探索",
+                    "谨慎观察，然后逐步适应",
+                    "有些焦虑，需要时间准备",
+                    "强烈抵触，希望保持现状"
+                ]
+            },
+            {
+                text: "你如何处理问题和挑战？",
+                options: [
+                    "直接面对，寻找创造性解决方案",
+                    "分析情况，制定详细计划",
+                    "寻求他人意见和帮助",
+                    "避免冲突，等待问题自行解决"
+                ]
+            },
+            {
+                text: "在团队中，你通常扮演什么角色？",
+                options: [
+                    "领导者，负责组织和决策",
+                    "协调者，促进团队合作",
+                    "执行者，专注于完成任务",
+                    "支持者，帮助他人解决问题"
+                ]
+            },
+            {
+                text: "你的学习或工作风格更接近哪种？",
+                options: [
+                    "快速学习，喜欢尝试新方法",
+                    "系统学习，注重细节和准确性",
+                    "通过实践和体验学习",
+                    "反复练习，直到完全掌握"
+                ]
+            },
+            {
+                text: "你如何表达情感？",
+                options: [
+                    "直接而强烈地表达",
+                    "温和而有节制地表达",
+                    "通过行动而非言语表达",
+                    "很少表达，保持情感内敛"
+                ]
+            },
+            {
+                text: "空闲时间你更喜欢做什么？",
+                options: [
+                    "社交活动，与朋友相聚",
+                    "学习新技能或知识",
+                    "独自进行创意活动",
+                    "放松休息，享受安静时光"
+                ]
+            },
+            {
+                text: "面对压力时，你通常如何应对？",
+                options: [
+                    "积极行动，解决问题根源",
+                    "寻求支持，与人倾诉",
+                    "暂时逃避，转移注意力",
+                    "默默承受，自我消化"
+                ]
+            },
+            {
+                text: "你做出重要决策时的主要依据是？",
+                options: [
+                    "直觉和感觉",
+                    "逻辑和分析",
+                    "他人建议和反馈",
+                    "以往经验和惯例"
+                ]
+            },
+            {
+                text: "你对生活的总体态度是？",
+                options: [
+                    "乐观积极，充满热情",
+                    "现实务实，注重实际",
+                    "谨慎小心，防范风险",
+                    "随遇而安，顺其自然"
+                ]
+            }
+        ];
+        
+        // 鹦鹉类型数据
+        const parrotTypes = [
+            {
+                name: "凤头鹦鹉",
+                type: "社交型鹦鹉",
+                icon: "fas fa-dove",
+                color: "#4285f4",
+                description: "凤头鹦鹉以其高度的社交能力和情感智慧而闻名。它们聪明、善于交际，且对家庭成员表现出强烈的忠诚度。",
+                traits: [
+                    { name: "社交性", value: "非常高" },
+                    { name: "情感表达", value: "丰富" },
+                    { name: "忠诚度", value: "极高" },
+                    { name: "智力", value: "高" }
+                ],
+                detailedAnalysis: "你是一个天生的社交者，善于建立和维护人际关系。像凤头鹦鹉一样，你具有敏锐的情感感知能力，能够理解他人的情绪需求。你在群体中感到舒适，并常常成为凝聚团队的力量。你的高情商使你成为朋友和同事信赖的倾诉对象。",
+                strengths: "你的优势在于出色的沟通能力、团队合作精神和情感智慧。你能够轻松适应不同的社交环境，并为周围人带来积极的情绪影响。",
+                advice: "建议你继续发展领导潜力，但要避免过度依赖他人认可。适当为自己设定界限，确保在关心他人的同时也不忽视自己的需求。"
+            },
+            {
+                name: "金刚鹦鹉",
+                type: "领导型鹦鹉",
+                icon: "fas fa-crow",
+                color: "#ea4335",
+                description: "金刚鹦鹉是鹦鹉中的巨人，它们自信、勇敢且具有强烈的领地意识。这些鸟聪明且善于解决问题。",
+                traits: [
+                    { name: "领导力", value: "卓越" },
+                    { name: "自信心", value: "极高" },
+                    { name: "解决问题能力", value: "强" },
+                    { name: "独立性", value: "高" }
+                ],
+                detailedAnalysis: "你是一个天生的领导者，像金刚鹦鹉一样自信而果断。你善于制定计划并带领团队实现目标。面对挑战时，你表现出勇气和决心，不轻易被困难吓倒。你的独立性使你能够在压力下保持清晰思考。",
+                strengths: "你的优势在于决策能力、战略思维和执行力。你能够为团队提供明确的方向，并在复杂情况下保持镇定。",
+                advice: "建议你更多倾听团队成员的反馈，避免独断专行。学会适当授权，可以让你专注于更高层次的战略规划。"
+            },
+            {
+                name: "亚马逊鹦鹉",
+                type: "智慧型鹦鹉",
+                icon: "fas fa-kiwi-bird",
+                color: "#34a853",
+                description: "亚马逊鹦鹉以其出色的语言模仿能力和高智商而闻名。它们好奇心强，喜欢学习和探索新事物。",
+                traits: [
+                    { name: "智力", value: "卓越" },
+                    { name: "学习能力", value: "极强" },
+                    { name: "好奇心", value: "旺盛" },
+                    { name: "适应性", value: "强" }
+                ],
+                detailedAnalysis: "你是一个终身学习者，像亚马逊鹦鹉一样对世界充满好奇。你具有快速吸收新知识的能力，并且喜欢深入探索感兴趣的领域。你的智慧不仅体现在学术上，也表现在对人际关系的深刻理解上。",
+                strengths: "你的优势在于分析能力、学习速度和知识整合能力。你能够从复杂信息中提炼出关键点，并将不同领域的知识融会贯通。",
+                advice: "建议你将所学知识更多应用于实践，避免陷入纯粹的理论思考。分享你的知识和见解，可以让你对社会产生更大影响。"
+            },
+            {
+                name: "虎皮鹦鹉",
+                type: "创造型鹦鹉",
+                icon: "fas fa-feather-alt",
+                color: "#fbbc05",
+                description: "虎皮鹦鹉是小型鹦鹉中最受欢迎的品种之一，它们活泼、好奇且具有惊人的创造力。",
+                traits: [
+                    { name: "创造力", value: "丰富" },
+                    { name: "活力", value: "充沛" },
+                    { name: "好奇心", value: "强烈" },
+                    { name: "灵活性", value: "高" }
+                ],
+                detailedAnalysis: "你是一个充满创造力的思考者，像虎皮鹦鹉一样充满活力和好奇心。你善于从不同角度看待问题，并提出新颖的解决方案。你的灵活性和适应能力使你能在变化的环境中茁壮成长。",
+                strengths: "你的优势在于创新思维、多任务处理能力和快速适应变化。你能够为团队带来新鲜视角和创意解决方案。",
+                advice: "建议你学会专注于少数重要项目，避免分散注意力。将创意转化为实际成果需要一定的坚持和执行力。"
+            }
+        ];
+        
+        // 测试状态
+        let currentQuestion = 0;
+        let answers = new Array(questions.length).fill(null);
+        let testCompleted = false;
+        
+        // 初始化测试页面
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('question-text').textContent = question.text;
+            document.getElementById('current-question').textContent = currentQuestion + 1;
+            
+            // 更新进度条
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+            document.getElementById('progress-text').textContent = `${Math.round(progress)}% 完成`;
+            
+            // 生成选项
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (answers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-radio"></div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // 更新按钮状态
+            document.getElementById('prev-btn').style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+            
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById('next-btn').innerHTML = '查看结果 <i class="fas fa-chart-bar"></i>';
+            } else {
+                document.getElementById('next-btn').innerHTML = '下一题 <i class="fas fa-arrow-right"></i>';
+            }
+        }
+        
+        // 选择选项
+        function selectOption(optionIndex) {
+            answers[currentQuestion] = optionIndex;
+            
+            // 更新UI
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, index) => {
+                if (index === optionIndex) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+        
+        // 下一题
+        function nextQuestion() {
+            if (answers[currentQuestion] === null) {
+                alert('请选择一个答案后再继续！');
+                return;
+            }
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                // 测试完成，生成结果
+                testCompleted = true;
+                showPage('result');
+            }
+        }
+        
+        // 上一题
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+        
+        // 重新开始测试
+        function restartTest() {
+            currentQuestion = 0;
+            answers = new Array(questions.length).fill(null);
+            testCompleted = false;
+            loadQuestion();
+        }
+        
+        // 生成结果
+        function generateResult() {
+            // 如果测试未完成，使用默认答案生成示例结果
+            if (!testCompleted) {
+                // 为演示生成随机答案
+                answers = answers.map(() => Math.floor(Math.random() * 4));
+            }
+            
+            // 根据答案计算鹦鹉类型
+            // 简单的计分逻辑：统计每种类型的得分
+            const typeScores = [0, 0, 0, 0];
+            
+            answers.forEach((answer, index) => {
+                // 每个问题对应一种类型的倾向性
+                const typeIndex = answer % 4;
+                typeScores[typeIndex]++;
+            });
+            
+            // 找到得分最高的类型
+            let maxScore = 0;
+            let resultTypeIndex = 0;
+            
+            typeScores.forEach((score, index) => {
+                if (score > maxScore) {
+                    maxScore = score;
+                    resultTypeIndex = index;
+                }
+            });
+            
+            // 获取鹦鹉类型数据
+            const resultType = parrotTypes[resultTypeIndex];
+            
+            // 更新结果页面
+            document.getElementById('parrot-type').textContent = resultType.type;
+            document.getElementById('parrot-name').textContent = resultType.name;
+            document.getElementById('parrot-description').textContent = resultType.description;
+            document.getElementById('parrot-icon').className = resultType.icon;
+            document.getElementById('parrot-icon').style.color = resultType.color;
+            
+            // 更新性格特质
+            const traitsContainer = document.getElementById('traits-container');
+            traitsContainer.innerHTML = '';
+            
+            resultType.traits.forEach(trait => {
+                const traitCard = document.createElement('div');
+                traitCard.className = 'trait-card';
+                traitCard.innerHTML = `
+                    <h4 class="trait-title">${trait.name}</h4>
+                    <div class="trait-value">${trait.value}</div>
+                `;
+                traitsContainer.appendChild(traitCard);
+            });
+            
+            // 更新详细分析
+            document.getElementById('detailed-analysis').textContent = resultType.detailedAnalysis;
+            
+            // 更新优势与建议
+            document.getElementById('strengths-advice').innerHTML = `
+                <p><strong>优势：</strong>${resultType.strengths}</p>
+                <p><strong>发展建议：</strong>${resultType.advice}</p>
+            `;
+        }
+        
+        // 分享结果功能
+        function shareResult() {
+            const parrotType = document.getElementById('parrot-type').textContent;
+            const parrotName = document.getElementById('parrot-name').textContent;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: '我的鹦鹉性格测试结果',
+                    text: `我的鹦鹉性格类型是${parrotType} - ${parrotName}！你也来测试一下吧！`,
+                    url: window.location.href
+                })
+                .catch(error => console.log('分享失败:', error));
+            } else {
+                // 备用方案：复制到剪贴板
+                const textToCopy = `我的鹦鹉性格类型是${parrotType} - ${parrotName}！\n测试链接：${window.location.href}`;
+                navigator.clipboard.writeText(textToCopy)
+                    .then(() => alert('结果已复制到剪贴板，可以粘贴分享给朋友了！'))
+                    .catch(err => alert('无法自动复制，请手动复制页面链接分享。'));
+            }
+        }
+        
+        // 页面加载时初始化测试
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuestion();
+        });
+    </script>
+</body>
+</html>
